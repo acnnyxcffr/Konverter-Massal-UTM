@@ -1,376 +1,134 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Konverter Koordinat Geografis ke UTM - Multi Data</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin:0; padding:0; box-sizing:border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #e8f5e8 0%, #a8d8ea 100%);
+            background: linear-gradient(135deg, #9da9de 0%, #d3bdea 100%); 
             min-height: 100vh;
             padding: 20px;
         }
-        
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
-            overflow: hidden;
+            max-width:1200px;
+            margin:0 auto;
+            background:white;
+            border-radius:20px;
+            box-shadow:0 25px 50px rgba(0,0,0,0.2);
+            overflow:hidden;
         }
-        
         .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 30px;
-            text-align: center;
+            text-align:center;
         }
-        
-        .header h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-        
-        .header p {
-            opacity: 0.9;
-            font-size: 16px;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
+        .header h1 { font-size:28px; margin-bottom:8px; }
+        .header p { opacity:0.95; font-size:15px; }
+
+        .content { padding:30px; }
+
         .format-info {
-            background: #e3f2fd;
-            border-left: 4px solid #2196f3;
-            padding: 15px;
-            margin-bottom: 30px;
-            border-radius: 8px;
+            background:#e3f2fd;
+            border-left:4px solid #2196f3;
+            padding:15px;
+            margin-bottom:20px;
+            border-radius:8px;
         }
-        
-        .format-info h3 {
-            color: #1976d2;
-            margin-bottom: 8px;
-        }
-        
+        .format-info h3 { color:#1976d2; margin-bottom:8px;}
         .format-info code {
-            background: #f5f5f5;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: monospace;
+            background:#f5f5f5; padding:2px 6px; border-radius:4px; font-family:monospace;
         }
-        
-        .controls {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        
-        .btn-success {
-            background: #4caf50;
-            color: white;
-        }
-        
-        .btn-warning {
-            background: #ff9800;
-            color: white;
-        }
-        
-        .btn-danger {
-            background: #f44336;
-            color: white;
-        }
-        
-        .btn-info {
-            background: #2196f3;
-            color: white;
-        }
-        
-        .toggle-section {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        
+
+        .toggle-section { display:flex; gap:10px; margin-bottom:18px; }
         .toggle-btn {
-            padding: 8px 16px;
-            border: 2px solid #667eea;
-            background: white;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            color: #667eea;
+            padding:8px 16px; border:2px solid #667eea; background:white; border-radius:6px;
+            cursor:pointer; font-size:14px; transition:all .2s; color:#667eea;
         }
-        
-        .toggle-btn.active {
-            background: #667eea;
-            color: white;
+        .toggle-btn.active { background:#667eea; color:white; }
+
+        .controls { display:flex; gap:15px; margin-bottom:18px; flex-wrap:wrap; }
+        .btn {
+            padding:12px 24px; border:none; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600;
+            transition:all .25s; display:flex; align-items:center; gap:8px;
         }
-        
-        .input-section {
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 30px;
-        }
-        
-        .input-section h3 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-        
+        .btn:hover { transform:translateY(-2px); }
+        .btn-primary { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:white; }
+        .btn-success { background:#4caf50; color:white; }
+        .btn-warning { background:#ff9800; color:white; }
+        .btn-danger { background:#f44336; color:white; }
+        .btn-info { background:#2196f3; color:white; }
+
+        .input-section { background:#f8f9fa; border-radius:12px; padding:25px; margin-bottom:20px; }
+        .input-section h3 { color:#333; margin-bottom:18px; font-size:18px; }
         .coordinate-row {
-            display: grid;
-            grid-template-columns: 40px 1fr 1fr 60px;
-            gap: 10px;
-            margin-bottom: 15px;
-            align-items: center;
+            display:grid; grid-template-columns:40px 1fr 1fr 60px; gap:10px; margin-bottom:12px; align-items:center;
         }
-        
-        .coordinate-row:last-child {
-            margin-bottom: 0;
-        }
-        
-        .row-number {
-            text-align: center;
-            font-weight: bold;
-            color: #666;
-        }
-        
+        .row-number { text-align:center; font-weight:bold; color:#666; }
         .input-field {
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: border-color 0.3s ease;
+            padding:12px 15px; border:2px solid #e0e0e0; border-radius:8px; font-size:14px;
+            transition:border-color .2s;
         }
-        
-        .input-field:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        
+        .input-field:focus { outline:none; border-color:#667eea; box-shadow:0 0 0 3px rgba(102,126,234,0.08); }
+
         .excel-import-section {
-            background: #fff3e0;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 30px;
-            border-left: 5px solid #ff9800;
+            background:#fff3e0; border-radius:12px; padding:20px; margin-bottom:20px; border-left:5px solid #ff9800;
         }
-        
-        .excel-import-section h3 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-        
         .excel-textarea {
-            width: 100%;
-            min-height: 120px;
-            padding: 15px;
-            border: 2px solid #ff9800;
-            border-radius: 8px;
-            font-family: 'Consolas', 'Monaco', monospace;
-            font-size: 13px;
-            resize: vertical;
-            background: white;
+            width:100%; min-height:130px; padding:12px; border:2px solid #ff9800; border-radius:8px;
+            font-family:'Consolas','Monaco',monospace; font-size:13px; resize:vertical; background:white;
         }
-        
-        .excel-textarea:focus {
-            outline: none;
-            border-color: #ff9800;
-            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
-        }
-        
-        .excel-instructions {
-            background: rgba(255, 152, 0, 0.1);
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        
-        .file-upload {
-            position: relative;
-            display: inline-block;
-        }
-        
-        .file-upload input[type=file] {
-            position: absolute;
-            opacity: 0;
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
-        }
-        
+        .excel-instructions { background:rgba(255,152,0,0.08); padding:12px; border-radius:8px; margin-bottom:12px; font-size:14px; }
+
         .results-section {
-            background: #e8f5e8;
-            border-radius: 12px;
-            padding: 25px;
-            margin-top: 30px;
-            border-left: 5px solid #4caf50;
+            background:#e8f5e8; border-radius:12px; padding:20px; margin-top:18px; border-left:5px solid #4caf50;
         }
-        
-        .results-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
+        .results-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+        .results-header h3 { color:#2e7d32; font-size:20px; flex:1; }
+
+        .results-table { width:100%; border-collapse:collapse; background:white; border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+        .results-table th { background:#4caf50; color:white; padding:12px; text-align:left; font-weight:600; font-size:14px; }
+        .results-table td { padding:12px; border-bottom:1px solid #e0e0e0; font-size:13px; }
+        .results-table tbody tr:nth-child(even) { background:#fafafa; }
+        .results-table tbody tr:hover { background:#f0f8ff; }
+
+        .coordinate-cell { font-family:monospace; background:#f5f5f5; padding:4px 8px; border-radius:4px; font-size:12px; }
+        .utm-cell { font-family:monospace; font-weight:600; color:#1976d2; }
+
+        .tips { margin-top:12px; padding:12px; background:rgba(76,175,80,0.08); border-radius:8px; font-size:13px; line-height:1.6; }
+        .error { background:#ffebee; color:#c62828; padding:12px; border-radius:8px; border-left:4px solid #f44336; margin:12px 0; }
+
+        .watermark {
+            position: fixed; bottom:15px; right:15px; z-index:1000; pointer-events:none;
         }
-        
-        .results-header h3 {
-            color: #2e7d32;
-            font-size: 20px;
-            flex: 1;
+        .watermark .bubble {
+            background: linear-gradient(135deg, rgba(255,182,193,0.9), rgba(255,105,180,0.8), rgba(147,112,219,0.9));
+            backdrop-filter: blur(8px);
+            border:1px solid rgba(255,255,255,0.3);
+            border-radius:25px;
+            padding:8px 15px;
+            font-size:12px;
+            font-weight:500;
+            color:white;
+            text-shadow:0 1px 2px rgba(0,0,0,0.3);
+            box-shadow:0 4px 15px rgba(255,105,180,0.3), 0 0 20px rgba(147,112,219,0.2);
+            display:flex; align-items:center; gap:8px;
+            animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
         }
-        
-        .export-controls {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .results-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        
-        .results-table th {
-            background: #4caf50;
-            color: white;
-            padding: 15px 12px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 14px;
-        }
-        
-        .results-table td {
-            padding: 12px;
-            border-bottom: 1px solid #e0e0e0;
-            font-size: 13px;
-        }
-        
-        .results-table tbody tr:nth-child(even) {
-            background: #f9f9f9;
-        }
-        
-        .results-table tbody tr:hover {
-            background: #f0f8ff;
-        }
-        
-        .coordinate-cell {
-            font-family: monospace;
-            background: #f5f5f5;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-        }
-        
-        .utm-cell {
-            font-family: monospace;
-            font-weight: 600;
-            color: #1976d2;
-        }
-        
-        .tips {
-            margin-top: 20px;
-            padding: 15px;
-            background: rgba(76, 175, 80, 0.1);
-            border-radius: 8px;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-        
-        .tips p {
-            margin-bottom: 8px;
-        }
-        
-        .tips p:last-child {
-            margin-bottom: 0;
-        }
-        
-        .error {
-            background: #ffebee;
-            color: #c62828;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #f44336;
-            margin: 20px 0;
-        }
-        
-        .loading {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-        }
-        
-        @media (max-width: 768px) {
-            .coordinate-row {
-                grid-template-columns: 30px 1fr;
-                gap: 8px;
-            }
-            
-            .coordinate-row input:nth-child(3) {
-                grid-column: 2;
-                margin-top: 8px;
-            }
-            
-            .coordinate-row button {
-                grid-column: 2;
-                margin-top: 8px;
-            }
-            
-            .controls {
-                flex-direction: column;
-            }
-            
-            .btn {
-                justify-content: center;
-            }
-            
-            .toggle-section {
-                flex-direction: column;
-            }
+        @keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);} }
+        @keyframes glow { 0%{box-shadow:0 4px 15px rgba(255,105,180,0.3),0 0 20px rgba(147,112,219,0.2);}100%{box-shadow:0 6px 25px rgba(255,105,180,0.5),0 0 30px rgba(147,112,219,0.4);} }
+
+        @media (max-width:768px){
+            .coordinate-row { grid-template-columns:30px 1fr; gap:8px; }
+            .coordinate-row input:nth-child(3){ grid-column:2; margin-top:8px; }
+            .coordinate-row button{ grid-column:2; margin-top:8px; }
+            .controls { flex-direction:column; }
+            .toggle-section { flex-direction:column; }
+            .watermark { bottom:10px; right:10px; }
+            .watermark .bubble { padding:6px 12px; font-size:11px; }
         }
     </style>
 </head>
@@ -378,35 +136,28 @@
     <div class="container">
         <div class="header">
             <h1>🌍 Konverter Koordinat Geografis ke UTM</h1>
-            <p>Konversi massal koordinat UTM untuk Excel</p>
+            <p>Konversi massal koordinat UTM untuk Excel — (WGS84)</p>
         </div>
-        
+
         <div class="content">
             <div class="format-info">
                 <h3>📋 Format Input</h3>
-                <p>Longitude: <code>110° 19' 0.334" E</code> | Latitude: <code>7° 36' 0.706" S</code></p>
-                <p>Hasil format: X = <code>424634,179</code> | Y = <code>9159841,233</code></p>
+                <p>Longitude: <code>110° 19' 53.432" E</code> | <code>7° 34' 29.324" S</code></p>
+                <p>Hasil Format: X = <code>426256,887</code> | Y = <code>9162650,130</code></p>
             </div>
-            
+
             <div class="toggle-section">
-                <button class="toggle-btn active" onclick="showManualInput()">📝 Input Manual</button>
-                <button class="toggle-btn" onclick="showExcelInput()">📊 Copy dari Excel</button>
+                <button class="toggle-btn active" onclick="showManualInput(event)">📝 Input Manual</button>
+                <button class="toggle-btn" onclick="showExcelInput(event)">📊 Copy dari Excel</button>
             </div>
-            
+
             <div class="controls">
-                <button class="btn btn-success" onclick="addRow()">
-                    ➕ Tambah Baris
-                </button>
-                
-                <button class="btn btn-primary" onclick="convertAll()">
-                    🔄 Konversi Semua
-                </button>
-                
-                <button class="btn btn-danger" onclick="clearAll()">
-                    🗑️ Hapus Semua
-                </button>
+                <button class="btn btn-success" onclick="addRow()">➕ Tambah Baris</button>
+                <button class="btn btn-primary" onclick="convertAll()">🔄 Konversi Semua</button>
+                <button class="btn btn-danger" onclick="clearAll()">🗑️ Hapus Semua</button>
             </div>
-            
+
+            <!-- Manual input -->
             <div id="manualInputSection" class="input-section">
                 <h3>📊 Input Koordinat Manual</h3>
                 <div id="coordinateRows">
@@ -414,55 +165,46 @@
                         <div class="row-number">1</div>
                         <input type="text" class="input-field" placeholder="110° 19' 0.334&quot; E" data-type="longitude">
                         <input type="text" class="input-field" placeholder="7° 36' 0.706&quot; S" data-type="latitude">
-                        <button class="btn btn-danger" onclick="removeRow(this)" style="padding: 8px 12px; font-size: 12px;">❌</button>
+                        <button class="btn btn-danger" onclick="removeRow(this)" style="padding:8px 12px; font-size:12px;">❌</button>
                     </div>
                 </div>
             </div>
-            
-            <div id="excelInputSection" class="excel-import-section" style="display: none;">
+
+            <!-- Excel paste input -->
+            <div id="excelInputSection" class="excel-import-section" style="display:none;">
                 <h3>📊 Copy Data dari Excel</h3>
                 <div class="excel-instructions">
                     <p><strong>📋 Cara penggunaan:</strong></p>
-                    <p>1. Copy data koordinat dari Excel (2 kolom: Longitude, Latitude)</p>
-                    <p>2. Paste di area teks di bawah ini (Ctrl+V)</p>
-                    <p>3. Klik tombol "Proses Data Excel" untuk memproses</p>
-                    <p><strong>Format yang didukung:</strong> Tab-separated, Comma-separated, atau Space-separated</p>
+                    <ol style="padding-left:18px; margin-top:6px;">
+                        <li>Copy dua kolom dari Excel (Longitude, Latitude).</li>
+                        <li>Paste di area teks di bawah (Tab/Comma/Multiple spaces supported).</li>
+                        <li>Tekan "Proses Data Excel" untuk memuat ke input manual.</li>
+                    </ol>
                 </div>
-                
-                <textarea 
-                    id="excelDataInput" 
-                    class="excel-textarea" 
-                    placeholder="Paste data Excel di sini...
+
+                <textarea id="excelDataInput" class="excel-textarea" placeholder="Paste data Excel di sini...
 Contoh:
 110° 19' 0.334&quot; E    7° 36' 0.706&quot; S
-110° 20' 1.234&quot; E    7° 37' 2.345&quot; S
-110° 21' 3.456&quot; E    7° 38' 4.567&quot; S"></textarea>
-                
-                <div style="margin-top: 15px;">
-                    <button class="btn btn-info" onclick="processExcelData()">
-                        🔄 Proses Data Excel
-                    </button>
-                    <button class="btn btn-warning" onclick="clearExcelData()">
-                        🗑️ Clear Data
-                    </button>
+110° 20' 1.234&quot; E,   7° 37' 2.345&quot; S"></textarea>
+
+                <div style="margin-top:12px;">
+                    <button class="btn btn-info" onclick="processExcelData()">🔄 Proses Data Excel</button>
+                    <button class="btn btn-warning" onclick="clearExcelData()">🗑️ Clear Data</button>
                 </div>
             </div>
-            
-            <div id="resultsSection" style="display: none;">
+
+            <!-- Results -->
+            <div id="resultsSection" style="display:none;">
                 <div class="results-section">
                     <div class="results-header">
                         <h3>📈 Hasil Konversi UTM</h3>
-                        <div class="export-controls">
-                            <button class="btn btn-warning" onclick="copyForExcel()">
-                                📋 Copy untuk Excel
-                            </button>
-                            <button class="btn btn-success" onclick="downloadCSV()">
-                                💾 Download CSV
-                            </button>
+                        <div class="export-controls" style="display:flex; gap:10px;">
+                            <button class="btn btn-warning" onclick="copyForExcel()">📋 Copy untuk Excel</button>
+                            <button class="btn btn-success" onclick="downloadCSV()">💾 Download CSV</button>
                         </div>
                     </div>
-                    
-                    <div style="overflow-x: auto;">
+
+                    <div style="overflow-x:auto;">
                         <table class="results-table" id="resultsTable">
                             <thead>
                                 <tr>
@@ -474,158 +216,353 @@ Contoh:
                                     <th>Y (Northing)</th>
                                 </tr>
                             </thead>
-                            <tbody id="resultsTableBody">
-                            </tbody>
+                            <tbody id="resultsTableBody"></tbody>
                         </table>
                     </div>
-                    
+
                     <div class="tips">
-                        <p>💡 <strong>Tips:</strong> Gunakan tombol "Copy untuk Excel" untuk menyalin data X dan Y sama persis seperti hasil konversi</p>
+                        <p>💡 <strong>Tips:</strong> Gunakan "Copy untuk Excel" lalu Paste di Excel (format desimal dengan koma). </p>
                         <p>📊 <strong>Sistem koordinat:</strong> WGS84 | <strong>Presisi:</strong> 3 digit desimal</p>
-                        <p>🎯 <strong>Format hasil:</strong> Sesuai standar UTM dengan presisi tinggi untuk keperluan survey dan pemetaan</p>
-                        <p>📋 <strong>Format copy:</strong> Data yang di-copy identik dengan tampilan tabel hasil tanpa modifikasi</p>
+                        <p>🎯 <strong>Format hasil:</strong> X: 6 digit sebelum koma + koma + 3 desimal; Y: 7 digit sebelum koma + koma + 3 desimal</p>
                     </div>
                 </div>
             </div>
-            
+
             <div id="errorSection"></div>
         </div>
-        
-        <!-- Watermark -->
-        <div style="position: fixed; bottom: 15px; right: 15px; z-index: 1000; pointer-events: none;">
-            <div style="
-                background: linear-gradient(135deg, rgba(255,182,193,0.9), rgba(255,105,180,0.8), rgba(147,112,219,0.9));
-                backdrop-filter: blur(10px);
-                border: 1px solid rgba(255,255,255,0.3);
-                border-radius: 25px;
-                padding: 8px 15px;
-                font-size: 12px;
-                font-weight: 500;
-                color: white;
-                text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-                box-shadow: 0 4px 15px rgba(255,105,180,0.3), 0 0 20px rgba(147,112,219,0.2);
-                animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
-                display: flex;
-                align-items: center;
-                gap: 6px;
-            ">
-                <span style="font-size: 14px;">💖</span>
-                <span>Created by Aisyah A</span>
-                <span style="font-size: 14px;">✨</span>
-            </div>
+
+        <div class="watermark">
+            <div class="bubble"><span style="font-size:14px;">💖</span><span>Created Aisyah A</span><span style="font-size:14px;">✨</span></div>
         </div>
-        
-        <style>
-            @keyframes float {
-                0%, 100% { transform: translateY(0px); }
-                50% { transform: translateY(-8px); }
-            }
-            
-            @keyframes glow {
-                0% { 
-                    box-shadow: 0 4px 15px rgba(255,105,180,0.3), 0 0 20px rgba(147,112,219,0.2);
-                }
-                100% { 
-                    box-shadow: 0 6px 25px rgba(255,105,180,0.5), 0 0 30px rgba(147,112,219,0.4);
-                }
-            }
-            
-            @media (max-width: 768px) {
-                div[style*="position: fixed; bottom: 15px; right: 15px"] {
-                    bottom: 10px !important;
-                    right: 10px !important;
-                }
-                
-                div[style*="position: fixed; bottom: 15px; right: 15px"] div {
-                    padding: 6px 12px !important;
-                    font-size: 11px !important;
-                }
-                
-                div[style*="position: fixed; bottom: 15px; right: 15px"] span {
-                    font-size: 12px !important;
-                }
-                
-                div[style*="position: fixed; bottom: 15px; right: 15px"] span:first-child,
-                div[style*="position: fixed; bottom: 15px; right: 15px"] span:last-child {
-                    font-size: 13px !important;
-                }
-            }
-        </style>
     </div>
 
     <script>
+
         let rowCounter = 1;
         let conversionResults = [];
         let currentInputMode = 'manual';
 
-        function showManualInput() {
-            document.getElementById('manualInputSection').style.display = 'block';
-            document.getElementById('excelInputSection').style.display = 'none';
-            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            currentInputMode = 'manual';
+        /* -------------------------
+         * Helper: format UTM coordinate
+         * - X: 6 digit before comma, 3 decimals
+         * - Y: 7 digit before comma, 3 decimals
+         * (Ini hanya formatting tampilan, bukan perhitungan)
+         * ------------------------- */
+        function formatUTMCoordinate(value, isX) {
+            const numValue = Number(value);
+            if (!isFinite(numValue)) return value;
+            const formatted = numValue.toFixed(3);
+            let [intPart, decPart] = formatted.split('.');
+            if (isX) {
+                while (intPart.length < 6) intPart = '0' + intPart;
+                if (intPart.length > 6) intPart = intPart.slice(-6);
+            } else {
+                while (intPart.length < 7) intPart = '0' + intPart;
+                if (intPart.length > 7) intPart = intPart.slice(-7);
+            }
+            return `${intPart},${decPart}`;
         }
 
-        function showExcelInput() {
+        /* -------------------------
+         * Toggle functions for input mode
+         * ------------------------- */
+        function showManualInput(evt) {
+            if (evt && evt.target && evt.target.classList) {
+                document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+                evt.target.classList.add('active');
+            }
+            document.getElementById('manualInputSection').style.display = 'block';
+            document.getElementById('excelInputSection').style.display = 'none';
+            currentInputMode = 'manual';
+        }
+        function showExcelInput(evt) {
+            if (evt && evt.target && evt.target.classList) {
+                document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+                evt.target.classList.add('active');
+            }
             document.getElementById('manualInputSection').style.display = 'none';
             document.getElementById('excelInputSection').style.display = 'block';
-            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
             currentInputMode = 'excel';
         }
 
+        /* -------------------------
+         * Parsers & Converters
+         * - dmsToDecimal: flexible regex, validate range
+         * ------------------------- */
+        function dmsToDecimal(dmsString) {
+            if (!dmsString || !dmsString.toString().trim()) return null;
+            // fleksibel: bisa tanpa simbol ° ' " dan case-insensitive arah
+            const regex = /(\d+)[°\s]*\s*(\d+)?['\s]*\s*([\d.]+)?["\s]*\s*([NnSsEeWw])?/;
+            const match = dmsString.match(regex);
+            if (!match) {
+                throw new Error(`Format tidak valid: ${dmsString}. Gunakan format seperti: 110° 19' 0.334" E`);
+            }
+            const degrees = parseFloat(match[1]);
+            const minutes = match[2] ? parseFloat(match[2]) : 0;
+            const seconds = match[3] ? parseFloat(match[3]) : 0;
+            const direction = match[4] ? match[4].toUpperCase() : '';
+
+            // Validasi sederhana
+            if (degrees < 0 || degrees > 180 || minutes < 0 || minutes >= 60 || seconds < 0 || seconds >= 60) {
+                throw new Error(`Nilai koordinat tidak valid: ${dmsString}. Pastikan derajat 0-180, menit/detik 0-59`);
+            }
+
+            let decimal = degrees + (minutes / 60) + (seconds / 3600);
+            if (direction === 'S' || direction === 'W') decimal = -decimal;
+            return decimal;
+        }
+
+        function latLonToUTM(lat, lon) {
+            const a = 6378137.0;
+            const f = 1/298.257223563;
+            const k0 = 0.9996;
+            const e2 = 2*f - f*f;
+            const e2_prime = e2 / (1 - e2);
+
+            const zone = Math.floor((lon + 180) / 6) + 1;
+            const lonOrigin = (zone - 1) * 6 - 180 + 3;
+
+            const latRad = lat * Math.PI / 180;
+            const lonRad = lon * Math.PI / 180;
+            const lonOriginRad = lonOrigin * Math.PI / 180;
+
+            const N = a / Math.sqrt(1 - e2 * Math.sin(latRad) * Math.sin(latRad));
+            const T = Math.tan(latRad) * Math.tan(latRad);
+            const C = e2_prime * Math.cos(latRad) * Math.cos(latRad);
+            const A = Math.cos(latRad) * (lonRad - lonOriginRad);
+
+            const M = a * ((1 - e2/4 - 3*e2*e2/64 - 5*e2*e2*e2/256) * latRad
+                       - (3*e2/8 + 3*e2*e2/32 + 45*e2*e2*e2/1024) * Math.sin(2*latRad)
+                       + (15*e2*e2/256 + 45*e2*e2*e2/1024) * Math.sin(4*latRad)
+                       - (35*e2*e2*e2/3072) * Math.sin(6*latRad));
+
+            const x = k0 * N * (A + (1-T+C)*A*A*A/6 + (5-18*T+T*T+72*C-58*e2_prime)*A*A*A*A*A/120);
+            const y = k0 * (M + N*Math.tan(latRad)*(A*A/2 + (5-T+9*C+4*C*C)*A*A*A*A/24 + (61-58*T+T*T+600*C-330*e2_prime)*A*A*A*A*A*A/720));
+
+            const easting = x + 500000;
+            let northing = y;
+            if (lat < 0) northing += 10000000;
+
+            const hemisphere = lat >= 0 ? 'N' : 'S';
+            return { zone: zone, hemisphere: hemisphere, x: easting, y: northing };
+        }
+
+        function addRow() {
+            rowCounter++;
+            const coordinateRows = document.getElementById('coordinateRows');
+            const newRow = document.createElement('div');
+            newRow.className = 'coordinate-row';
+            newRow.innerHTML = `
+                <div class="row-number">${rowCounter}</div>
+                <input type="text" class="input-field" placeholder="110° 19' 0.334&quot; E" data-type="longitude">
+                <input type="text" class="input-field" placeholder="7° 36' 0.706&quot; S" data-type="latitude">
+                <button class="btn btn-danger" onclick="removeRow(this)" style="padding:8px 12px; font-size:12px;">❌</button>
+            `;
+            coordinateRows.appendChild(newRow);
+            updateRowNumbers();
+        }
+        function removeRow(button) {
+            const rows = document.querySelectorAll('.coordinate-row');
+            if (rows.length > 1) {
+                button.parentElement.remove();
+                updateRowNumbers();
+            }
+        }
+        function updateRowNumbers() {
+            const rows = document.querySelectorAll('.coordinate-row');
+            rows.forEach((row, idx) => {
+                const num = row.querySelector('.row-number');
+                if (num) num.textContent = idx + 1;
+            });
+            rowCounter = rows.length;
+        }
+
+        function clearAll() {
+            const coordinateRows = document.getElementById('coordinateRows');
+            coordinateRows.innerHTML = `
+                <div class="coordinate-row">
+                    <div class="row-number">1</div>
+                    <input type="text" class="input-field" placeholder="110° 19' 0.334&quot; E" data-type="longitude">
+                    <input type="text" class="input-field" placeholder="7° 36' 0.706&quot; S" data-type="latitude">
+                    <button class="btn btn-danger" onclick="removeRow(this)" style="padding:8px 12px; font-size:12px;">❌</button>
+                </div>
+            `;
+            rowCounter = 1;
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorSection').innerHTML = '';
+            document.getElementById('excelDataInput').value = '';
+            conversionResults = [];
+        }
+        function clearExcelData() {
+            document.getElementById('excelDataInput').value = '';
+        }
+
+        /* -------------------------
+         * Convert all rows
+         * - uses dmsToDecimal and latLonToUTM (formula unchanged)
+         * - collects errors per row and shows summary
+         * ------------------------- */
+        function convertAll() {
+            const rows = document.querySelectorAll('.coordinate-row');
+            conversionResults = [];
+            let errorMessages = [];
+
+            try {
+                rows.forEach((row, index) => {
+                    const lonInput = row.querySelector('[data-type="longitude"]').value.trim();
+                    const latInput = row.querySelector('[data-type="latitude"]').value.trim();
+
+                    if (lonInput && latInput) {
+                        try {
+                            const lon = dmsToDecimal(lonInput);
+                            const lat = dmsToDecimal(latInput);
+
+                            if (lon !== null && lat !== null) {
+                                if (Math.abs(lon) > 180 || Math.abs(lat) > 90) {
+                                    throw new Error(`Koordinat di luar jangkauan valid`);
+                                }
+                                const utm = latLonToUTM(lat, lon);
+                                conversionResults.push({
+                                    no: index + 1,
+                                    longitude: lonInput,
+                                    latitude: latInput,
+                                    zone: `${utm.zone}${utm.hemisphere}`,
+                                    x: formatUTMCoordinate(utm.x, true),
+                                    y: formatUTMCoordinate(utm.y, false)
+                                });
+                            }
+                        } catch (err) {
+                            errorMessages.push(`Baris ${index + 1}: ${err.message}`);
+                        }
+                    }
+                });
+
+                if (errorMessages.length > 0) {
+                    showError(`Error pada beberapa baris:\n${errorMessages.join('\n')}`);
+                }
+
+                if (conversionResults.length > 0) {
+                    displayResults();
+                    if (errorMessages.length > 0) {
+                        alert(`⚠️ Konversi selesai dengan peringatan!\n\n${conversionResults.length} baris berhasil.\n${errorMessages.length} baris gagal. Lihat detail error di bawah.`);
+                    }
+                } else {
+                    if (errorMessages.length === 0) {
+                        showError('Tidak ada data koordinat yang valid untuk dikonversi.');
+                    }
+                }
+            } catch (error) {
+                showError('Error konversi: ' + error.message);
+            }
+        }
+
+        function displayResults() {
+            const resultsSection = document.getElementById('resultsSection');
+            const tableBody = document.getElementById('resultsTableBody');
+            tableBody.innerHTML = '';
+            conversionResults.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${r.no}</strong></td>
+                    <td><div class="coordinate-cell">${r.longitude}</div></td>
+                    <td><div class="coordinate-cell">${r.latitude}</div></td>
+                    <td class="utm-cell">${r.zone}</td>
+                    <td class="utm-cell">${r.x}</td>
+                    <td class="utm-cell">${r.y}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+            resultsSection.style.display = 'block';
+            document.getElementById('errorSection').innerHTML = '';
+        }
+
+        /* -------------------------
+         * Copy data for Excel (X and Y columns only)
+         * ------------------------- */
+        function copyForExcel() {
+            if (conversionResults.length === 0) return;
+            const headers = 'X (Easting)\tY (Northing)';
+            const dataContent = conversionResults.map(r => `${r.x}\t${r.y}`).join('\n');
+            const textContent = `${headers}\n${dataContent}`;
+
+            navigator.clipboard.writeText(textContent).then(() => {
+                alert(`✅ Data UTM berhasil disalin ke clipboard!\n\n${conversionResults.length} baris (tanpa header: ${conversionResults.length} data)\nSekarang paste di Excel (Ctrl+V).`);
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = textContent;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                alert('✅ Data UTM berhasil disalin ke clipboard (fallback)!');
+            });
+        }
+
+        /* -------------------------
+         * Download CSV (full columns)
+         * ------------------------- */
+        function downloadCSV() {
+            if (conversionResults.length === 0) return;
+            const headers = ['Longitude', 'Latitude', 'Zona UTM', 'X (Easting)', 'Y (Northing)'];
+            const csvRows = [
+                headers.join(','),
+                ...conversionResults.map(r => [
+                    `"${r.longitude}"`,
+                    `"${r.latitude}"`,
+                    r.zone,
+                    `"${r.x}"`,
+                    `"${r.y}"`
+                ].join(','))
+            ];
+            const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `koordinat_utm_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        /* -------------------------
+         * Excel paste processor
+         * - support tab, comma, multiple spaces
+         * - tries to auto-append direction if missing (assumes E for lon, S for lat in Indonesia)
+         * ------------------------- */
         function processExcelData() {
             const textData = document.getElementById('excelDataInput').value.trim();
-            
             if (!textData) {
                 showError('Tidak ada data yang di-paste. Silakan copy data dari Excel dan paste di area teks.');
                 return;
             }
-
             try {
                 const lines = textData.split(/\r?\n/).filter(line => line.trim());
-                
-                if (lines.length === 0) {
-                    showError('Data kosong atau tidak valid.');
-                    return;
-                }
+                if (lines.length === 0) { showError('Data kosong atau tidak valid.'); return; }
 
                 const coordinateRows = document.getElementById('coordinateRows');
                 coordinateRows.innerHTML = '';
-                
                 let validRows = 0;
-                
-                lines.forEach((line, index) => {
-                    // Support berbagai delimiter: tab, comma, multiple spaces
-                    let parts = line.split(/[\t,]|\s{2,}/).map(part => part.trim());
-                    
-                    // Jika hanya ada satu bagian, coba split dengan single space
+
+                lines.forEach((line) => {
+                    // split by tab or comma or two+ spaces
+                    let parts = line.split(/[\t,]|\s{2,}/).map(p => p.trim()).filter(Boolean);
+
                     if (parts.length === 1) {
-                        parts = line.split(/\s+/).filter(part => part.trim());
+                        parts = line.split(/\s+/).filter(Boolean);
                     }
-                    
-                    if (parts.length >= 2 && parts[0] && parts[1]) {
-                        // Pastikan format koordinat memiliki E/W dan N/S
-                        let longitude = parts[0];
-                        let latitude = parts[1];
-                        
-                        // Tambahkan E jika tidak ada direction di longitude
-                        if (!longitude.match(/[EWNS]/i)) {
-                            longitude += ' E';
-                        }
-                        
-                        // Tambahkan S jika tidak ada direction di latitude (asumsi Indonesia)
-                        if (!latitude.match(/[EWNS]/i)) {
-                            latitude += ' S';
-                        }
-                        
+                    if (parts.length >= 2) {
+                        let lon = parts[0];
+                        let lat = parts[1];
+
+                        if (!/[EWNS]/i.test(lon)) lon += ' E';
+                        if (!/[EWNS]/i.test(lat)) lat += ' S';
+
                         const newRow = document.createElement('div');
                         newRow.className = 'coordinate-row';
                         newRow.innerHTML = `
                             <div class="row-number">${validRows + 1}</div>
-                            <input type="text" class="input-field" value="${longitude}" data-type="longitude">
-                            <input type="text" class="input-field" value="${latitude}" data-type="latitude">
-                            <button class="btn btn-danger" onclick="removeRow(this)" style="padding: 8px 12px; font-size: 12px;">❌</button>
+                            <input type="text" class="input-field" value="${escapeHtml(lon)}" data-type="longitude">
+                            <input type="text" class="input-field" value="${escapeHtml(lat)}" data-type="latitude">
+                            <button class="btn btn-danger" onclick="removeRow(this)" style="padding:8px 12px; font-size:12px;">❌</button>
                         `;
                         coordinateRows.appendChild(newRow);
                         validRows++;
@@ -638,297 +575,33 @@ Contoh:
                 }
 
                 rowCounter = validRows;
-                
-                // Switch to manual input view to show parsed data
-                showManualInput();
-                
-                alert(`✅ Berhasil memproses ${validRows} baris data koordinat dari Excel!\n\nData sudah dimuat ke input manual. Klik "Konversi Semua" untuk melakukan konversi.`);
-                
-                // Clear previous results
+                showManualInput({ target: document.querySelector('.toggle-btn') }); // switch to manual view (toggle state updated)
+                // activate manual button visually
+                document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('.toggle-btn').classList.add('active');
+
+                alert(`✅ Berhasil memproses ${validRows} baris data koordinat dari Excel!\nData telah dimuat pada input manual. Klik "Konversi Semua" untuk melakukan konversi.`);
                 document.getElementById('resultsSection').style.display = 'none';
                 conversionResults = [];
                 document.getElementById('errorSection').innerHTML = '';
-                
-            } catch (error) {
-                showError('Error memproses data Excel: ' + error.message);
+            } catch (err) {
+                showError('Error memproses data Excel: ' + err.message);
             }
         }
 
-        function clearExcelData() {
-            document.getElementById('excelDataInput').value = '';
+        /* Escape helper for inserting values into inputs safely */
+        function escapeHtml(text) {
+            return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        // Fungsi untuk mengkonversi derajat-menit-detik ke desimal
-        function dmsToDecimal(dmsString) {
-            if (!dmsString.trim()) return null;
-            
-            // Pattern yang lebih fleksibel untuk menangani berbagai format
-            const regex = /(\d+)°?\s*(\d+)'?\s*([\d.]+)"?\s*([NESW]?)/i;
-            const match = dmsString.match(regex);
-            
-            if (!match) {
-                throw new Error(`Format tidak valid: ${dmsString}. Gunakan format seperti: 110° 19' 0.334" E`);
-            }
-            
-            const degrees = parseFloat(match[1]);
-            const minutes = parseFloat(match[2]);
-            const seconds = parseFloat(match[3]);
-            const direction = match[4] ? match[4].toUpperCase() : '';
-            
-            // Validasi nilai
-            if (degrees < 0 || degrees > 180 || minutes < 0 || minutes >= 60 || seconds < 0 || seconds >= 60) {
-                throw new Error(`Nilai koordinat tidak valid: ${dmsString}. Pastikan derajat 0-180, menit dan detik 0-59`);
-            }
-            
-            let decimal = degrees + (minutes / 60) + (seconds / 3600);
-            
-            if (direction === 'S' || direction === 'W') {
-                decimal = -decimal;
-            }
-            
-            return decimal;
-        }
-
-        // Fungsi konversi UTM dengan presisi tinggi
-        function latLonToUTM(lat, lon) {
-            const a = 6378137.0; // WGS84 semi-major axis
-            const f = 1/298.257223563; // WGS84 flattening
-            const k0 = 0.9996; // UTM scale factor
-            
-            const e2 = 2*f - f*f;
-            const e2_prime = e2 / (1 - e2);
-            
-            // Zona UTM
-            const zone = Math.floor((lon + 180) / 6) + 1;
-            const lonOrigin = (zone - 1) * 6 - 180 + 3;
-            
-            // Konversi ke radian
-            const latRad = lat * Math.PI / 180;
-            const lonRad = lon * Math.PI / 180;
-            const lonOriginRad = lonOrigin * Math.PI / 180;
-            
-            // Perhitungan UTM
-            const N = a / Math.sqrt(1 - e2 * Math.sin(latRad) * Math.sin(latRad));
-            const T = Math.tan(latRad) * Math.tan(latRad);
-            const C = e2_prime * Math.cos(latRad) * Math.cos(latRad);
-            const A = Math.cos(latRad) * (lonRad - lonOriginRad);
-            
-            const M = a * ((1 - e2/4 - 3*e2*e2/64 - 5*e2*e2*e2/256) * latRad
-                       - (3*e2/8 + 3*e2*e2/32 + 45*e2*e2*e2/1024) * Math.sin(2*latRad)
-                       + (15*e2*e2/256 + 45*e2*e2*e2/1024) * Math.sin(4*latRad)
-                       - (35*e2*e2*e2/3072) * Math.sin(6*latRad));
-            
-            const x = k0 * N * (A + (1-T+C)*A*A*A/6 + (5-18*T+T*T+72*C-58*e2_prime)*A*A*A*A*A/120);
-            const y = k0 * (M + N*Math.tan(latRad)*(A*A/2 + (5-T+9*C+4*C*C)*A*A*A*A/24 + (61-58*T+T*T+600*C-330*e2_prime)*A*A*A*A*A*A/720));
-            
-            // Easting dan Northing
-            const easting = x + 500000; // false easting
-            let northing = y;
-            if (lat < 0) {
-                northing += 10000000; // false northing untuk hemisphere selatan
-            }
-            
-            const hemisphere = lat >= 0 ? 'N' : 'S';
-            
-            return {
-                zone: zone,
-                hemisphere: hemisphere,
-                x: easting,
-                y: northing
-            };
-        }
-
-        function addRow() {
-            rowCounter++;
-            const coordinateRows = document.getElementById('coordinateRows');
-            const newRow = document.createElement('div');
-            newRow.className = 'coordinate-row';
-            newRow.innerHTML = `
-                <div class="row-number">${rowCounter}</div>
-                <input type="text" class="input-field" placeholder="110° 19' 0.334&quot; E" data-type="longitude">
-                <input type="text" class="input-field" placeholder="7° 36' 0.706&quot; S" data-type="latitude">
-                <button class="btn btn-danger" onclick="removeRow(this)" style="padding: 8px 12px; font-size: 12px;">❌</button>
-            `;
-            coordinateRows.appendChild(newRow);
-            updateRowNumbers();
-        }
-
-        function removeRow(button) {
-            const rows = document.querySelectorAll('.coordinate-row');
-            if (rows.length > 1) {
-                button.parentElement.remove();
-                updateRowNumbers();
-            }
-        }
-
-        function updateRowNumbers() {
-            const rows = document.querySelectorAll('.coordinate-row');
-            rows.forEach((row, index) => {
-                const numberDiv = row.querySelector('.row-number');
-                numberDiv.textContent = index + 1;
-            });
-            rowCounter = rows.length;
-        }
-
-        function clearAll() {
-            const coordinateRows = document.getElementById('coordinateRows');
-            coordinateRows.innerHTML = `
-                <div class="coordinate-row">
-                    <div class="row-number">1</div>
-                    <input type="text" class="input-field" placeholder="110° 19' 0.334&quot; E" data-type="longitude">
-                    <input type="text" class="input-field" placeholder="7° 36' 0.706&quot; S" data-type="latitude">
-                    <button class="btn btn-danger" onclick="removeRow(this)" style="padding: 8px 12px; font-size: 12px;">❌</button>
-                </div>
-            `;
-            rowCounter = 1;
-            document.getElementById('resultsSection').style.display = 'none';
-            document.getElementById('errorSection').innerHTML = '';
-            document.getElementById('excelDataInput').value = '';
-            conversionResults = [];
-        }
-
-        function convertAll() {
-            const rows = document.querySelectorAll('.coordinate-row');
-            conversionResults = [];
-            let hasError = false;
-            let errorMessages = [];
-
-            try {
-                rows.forEach((row, index) => {
-                    const lonInput = row.querySelector('[data-type="longitude"]').value.trim();
-                    const latInput = row.querySelector('[data-type="latitude"]').value.trim();
-                    
-                    if (lonInput && latInput) {
-                        try {
-                            const lon = dmsToDecimal(lonInput);
-                            const lat = dmsToDecimal(latInput);
-                            
-                            if (lon !== null && lat !== null) {
-                                // Validasi range koordinat
-                                if (Math.abs(lon) > 180 || Math.abs(lat) > 90) {
-                                    throw new Error(`Koordinat di baris ${index + 1} di luar jangkauan yang valid`);
-                                }
-                                
-                                const utm = latLonToUTM(lat, lon);
-                                
-                                conversionResults.push({
-                                    no: index + 1,
-                                    longitude: lonInput,
-                                    latitude: latInput,
-                                    zone: `${utm.zone}${utm.hemisphere}`,
-                                    x: utm.x.toFixed(3).replace('.', ','),
-                                    y: utm.y.toFixed(3).replace('.', ',')
-                                });
-                            }
-                        } catch (error) {
-                            errorMessages.push(`Baris ${index + 1}: ${error.message}`);
-                            hasError = true;
-                        }
-                    }
-                });
-
-                if (errorMessages.length > 0) {
-                    showError(`Error pada beberapa baris:\n${errorMessages.join('\n')}`);
-                }
-
-                if (conversionResults.length > 0) {
-                    displayResults();
-                    if (errorMessages.length > 0) {
-                        alert(`⚠️ Konversi selesai dengan peringatan!\n\n${conversionResults.length} baris berhasil dikonversi.\n${errorMessages.length} baris gagal dikonversi.\n\nLihat detail error di bawah tabel hasil.`);
-                    }
-                } else {
-                    if (!hasError) {
-                        showError('Tidak ada data koordinat yang valid untuk dikonversi.');
-                    }
-                }
-
-            } catch (error) {
-                showError('Error konversi: ' + error.message);
-            }
-        }
-
-        function displayResults() {
-            const resultsSection = document.getElementById('resultsSection');
-            const tableBody = document.getElementById('resultsTableBody');
-            
-            tableBody.innerHTML = '';
-            
-            conversionResults.forEach(result => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td><strong>${result.no}</strong></td>
-                    <td><div class="coordinate-cell">${result.longitude}</div></td>
-                    <td><div class="coordinate-cell">${result.latitude}</div></td>
-                    <td class="utm-cell">${result.zone}</td>
-                    <td class="utm-cell">${result.x}</td>
-                    <td class="utm-cell">${result.y}</td>
-                `;
-                tableBody.appendChild(row);
-            });
-            
-            resultsSection.style.display = 'block';
-            document.getElementById('errorSection').innerHTML = '';
-        }
-
-        function copyForExcel() {
-            if (conversionResults.length === 0) return;
-            
-            // Header tabel
-            const headers = 'X (Easting)\tY (Northing)';
-            
-            // Data UTM sama persis seperti hasil konversi, tanpa modifikasi apapun
-            const dataContent = conversionResults.map(r => 
-                `${r.x}\t${r.y}`
-            ).join('\n');
-            
-            const textContent = `${headers}\n${dataContent}`;
-            
-            navigator.clipboard.writeText(textContent).then(() => {
-                alert(`✅ Data UTM berhasil disalin ke clipboard!\n\nFormat: ${conversionResults.length + 1} baris (header + data)\nKolom: X (Easting) | Y (Northing)\n\nData disalin sama persis seperti hasil konversi tanpa perubahan format.\n\nSekarang bisa langsung di-paste ke Excel dengan Ctrl+V\n\n💡 Jika Excel masih menampilkan 424,634,179:\n1. Coba paste dengan Ctrl+Shift+V (Paste Special)\n2. Pilih "Text" atau "Keep Source Formatting"\n3. Atau ubah setting regional Excel ke Indonesia`);
-            }).catch(() => {
-                // Fallback untuk browser yang tidak support clipboard API
-                const textArea = document.createElement('textarea');
-                textArea.value = textContent;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                alert('✅ Data UTM berhasil disalin ke clipboard!');
-            });
-        }
-
-        function downloadCSV() {
-            if (conversionResults.length === 0) return;
-            
-            const headers = ['Longitude', 'Latitude', 'Zona UTM', 'X (Easting)', 'Y (Northing)'];
-            const csvContent = [
-                headers.join(','),
-                ...conversionResults.map(r => [
-                    `"${r.longitude}"`,
-                    `"${r.latitude}"`,
-                    r.zone,
-                    r.x,  // Sama persis seperti hasil konversi
-                    r.y   // Sama persis seperti hasil konversi
-                ].join(','))
-            ].join('\n');
-            
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `koordinat_utm_${new Date().toISOString().split('T')[0]}.csv`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
+        /* Show error block */
         function showError(message) {
-            const errorSection = document.getElementById('errorSection');
-            errorSection.innerHTML = `<div class="error">❌ ${message}</div>`;
+            const err = document.getElementById('errorSection');
+            err.innerHTML = `<div class="error">❌ ${message.replace(/\n/g, '<br>')}</div>`;
         }
 
-        // Event listeners
+        /* Auto-convert on Enter inside input-field */
         document.addEventListener('DOMContentLoaded', function() {
-            // Auto-convert on Enter key
             document.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter' && e.target.classList.contains('input-field')) {
                     convertAll();
@@ -937,5 +610,5 @@ Contoh:
         });
     </script>
 </body>
-
 </html>
+
